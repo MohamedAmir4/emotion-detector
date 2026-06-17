@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detection</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #eee;
+        }
+        .container {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 40px;
+            width: 90%;
+            max-width: 640px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #e94560, #0f3460);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p.subtitle { color: #aaa; margin-bottom: 28px; font-size: 0.95rem; }
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.07);
+            color: #eee;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 100px;
+            outline: none;
+            transition: border 0.2s;
+        }
+        textarea:focus { border-color: #e94560; }
+        button {
+            margin-top: 16px;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(90deg, #e94560, #c23152);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        button:hover { opacity: 0.85; }
+        #output {
+            margin-top: 24px;
+            padding: 16px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 10px;
+            border-left: 4px solid #e94560;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Emotion Detector</h1>
+        <p class="subtitle">Powered by Watson NLP — analyse any text for emotional tone.</p>
+        <textarea id="textInput" placeholder="Enter text to analyse emotions..."></textarea>
+        <button onclick="analyseEmotion()">Analyse Emotion</button>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        async function analyseEmotion() {
+            const text = document.getElementById('textInput').value.trim();
+            const outputDiv = document.getElementById('output');
+            if (!text) {
+                outputDiv.style.display = 'block';
+                outputDiv.innerHTML = '⚠️ <strong>Invalid text! Please try again!</strong>';
+                return;
+            }
+            outputDiv.style.display = 'block';
+            outputDiv.innerHTML = '⏳ Analysing...';
+            try {
+                const response = await fetch(`/emotionDetector?textToAnalyse=${encodeURIComponent(text)}`);
+                const result = await response.text();
+                outputDiv.innerHTML = '📊 ' + result;
+            } catch (e) {
+                outputDiv.innerHTML = '❌ Error connecting to the server.';
+            }
+        }
+    </script>
+</body>
+</html>
